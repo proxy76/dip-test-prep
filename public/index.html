@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIP · Grile</title>
+<meta name="description" content="Grile semideschise Drept Internațional Public – cursurile 1–8 și spețele 1–13">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456c7'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EDIP%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#1b1f24;--mut:#5d6672;--line:#dfe3e8;--acc:#2456c7;--acc2:#e8eefb;--ok:#18794e;--okb:#e6f4ec;--bad:#c4262e;--badb:#fdecec;--warn:#9a6700;--warnb:#fff6dd;--r:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#111418;--card:#1a1e24;--fg:#e7eaee;--mut:#9aa4b1;--line:#2c323a;--acc:#6d9bff;--acc2:#1d2a44;--ok:#4cc38a;--okb:#14281e;--bad:#ff6b6b;--badb:#341a1c;--warn:#e3b341;--warnb:#2e2612}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:820px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;cursor:pointer;color:var(--fg);text-decoration:none}
+.brand span{color:var(--acc)}
+.sp{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-weight:600;color:var(--mut)}
+.timer.low{color:var(--bad)}
+main{max-width:820px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:0 0 14px}
+h1{font-size:1.35rem;margin:0 0 6px}h2{font-size:1.1rem;margin:0 0 10px}
+.mut{color:var(--mut)}.sm{font-size:.88rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.mode{cursor:pointer;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px;color:var(--fg);font:inherit}
+.mode:hover{border-color:var(--acc)}
+.mode b{display:block;font-size:1.05rem;margin-bottom:4px}
+.stats{display:flex;gap:18px;flex-wrap:wrap}
+.stat b{display:block;font-size:1.4rem}
+.btn{appearance:none;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--acc)}
+.btn.ghost{border-color:var(--line);background:transparent;color:var(--fg);font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sec-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.sec-item:first-of-type{border-top:0}
+.sec-item .t{flex:1;min-width:0}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;color:var(--mut);margin-bottom:10px}
+.qtext{font-size:1.08rem;font-weight:600;margin:0 0 14px}
+.hint{font-size:.85rem;color:var(--mut);margin:-6px 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:12px 14px;margin:0 0 9px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:6px;border:1.5px solid var(--mut);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.opt.sel{border-color:var(--acc);background:var(--acc2)}
+.opt.sel .k{background:var(--acc);border-color:var(--acc);color:#fff}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.opt.bad .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.tag{font-size:.78rem;font-weight:600;margin-left:auto;white-space:nowrap;padding-left:8px}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}
+.verdict{border-radius:10px;padding:12px 14px;margin:6px 0 12px;font-weight:600}
+.verdict.ok{background:var(--okb);color:var(--ok)}.verdict.bad{background:var(--badb);color:var(--bad)}.verdict.part{background:var(--warnb);color:var(--warn)}
+.expl{border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:0 0 14px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:6px}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+.dots button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:.72rem;cursor:pointer;padding:0}
+.dots button.cur{outline:2px solid var(--acc)}
+.dots button.a{background:var(--acc2);color:var(--fg)}
+.dots button.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.dots button.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.big{font-size:2.6rem;font-weight:800;line-height:1}
+.pass{color:var(--ok)}.fail{color:var(--bad)}
+label.chk{display:flex;gap:8px;align-items:center;cursor:pointer;margin:6px 0}
+select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:6px 4px;border-top:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev .o{padding:3px 0 3px 8px;font-size:.93rem}
+.rev .o.ok{color:var(--ok)}.rev .o.bad{color:var(--bad)}
+.kbd{font-size:.78rem;color:var(--mut)}
+footer{max-width:820px;margin:0 auto;padding:6px 16px 30px;color:var(--mut);font-size:.8rem}
+@media (max-width:520px){main{padding:10px}.card{padding:14px}.qtext{font-size:1rem}.kbd{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="#" id="home">DIP <span>Grile</span></a><div class="sp"></div><span class="timer" id="timer" hidden></span></div></header>
+<main id="app"><div class="card">Se încarcă…</div></main>
+<footer>Grile semideschise: fiecare grilă are 1, 2 sau 3 variante corecte (niciodată 0 sau 4). O grilă e punctată doar dacă bifezi exact variantele corecte. Progresul se salvează local în browser.</footer>
+<noscript><p style="padding:16px">Aplicația necesită JavaScript.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

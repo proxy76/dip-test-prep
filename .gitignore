@@ -1,0 +1,10 @@
+# materiale sursă: nu se publică pe GitHub
+*.pdf
+*:Zone.Identifier
+PROMPT.md
+notes/
+
+# diverse
+node_modules/
+*.gz
+.DS_Store
